@@ -1,0 +1,9 @@
+extends ../layout/page.pug
+
+block content
+  p
+    a(href='/users/new') Создать пользователя
+
+  each user in users
+    p
+      a(href=route('user', { id: user.id })) #{user.userName}

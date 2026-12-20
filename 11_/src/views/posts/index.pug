@@ -1,0 +1,11 @@
+extends ../layout/page.pug
+
+block content
+  each post in posts
+    p
+      a(href='/posts/' + post.id) #{post.title}
+
+  if page > 1
+    a(href='/posts?page=' + (page - 1)) Назад
+  if hasNextPage
+    a(href='/posts?page=' + (page + 1)) Вперед

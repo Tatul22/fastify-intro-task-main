@@ -1,0 +1,15 @@
+extends ../layout/page.pug
+
+block content
+  h1.header= 'Статья'
+  each error in errors
+    p= error
+  form(action = '/articles', method = 'post')
+    div
+      label Название
+        input(type = 'text', name = 'title', value = title)
+    div
+      label Текст
+        textarea(name = 'text')= text
+    div
+      input(type = 'submit', value = 'Создать')

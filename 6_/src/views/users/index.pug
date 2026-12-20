@@ -1,0 +1,9 @@
+extends ../layout/page.pug
+
+block content
+  table
+    each user in users
+      tr
+        td
+          a(href='/users/' + user.id) #{user.username}
+        td= user.email

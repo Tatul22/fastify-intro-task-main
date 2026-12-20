@@ -1,0 +1,12 @@
+extends ../layout/page.pug
+
+block content
+  form(method='get' action='/users')
+    input(type='text' name='term' value=term)
+    input(type='submit' value='Найти')
+
+  table
+    each user in users
+      tr
+        td= user.username
+        td= user.email

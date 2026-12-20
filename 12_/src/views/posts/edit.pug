@@ -1,0 +1,13 @@
+extends ../layout/page.pug
+
+block content
+  h1.header= 'Редактирование поста'
+  form(action = '/posts/' + post.id, method = 'post')
+    div
+      label Название:
+        input(type = 'text', name = 'title', value = post.title)
+    div
+      label Текст:
+        textarea(name = 'body')= post.body
+    div
+      input(type = 'submit', value = 'Сохранить')
